@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Pricing Calculator</title>
+    <meta name="description" content="Calculate your pricing easily with our interactive tool.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <main class="container">
+        <header class="text-center">
+            <h1>Simple, transparent pricing</h1>
+            <p class="subtitle">No surprise fees. Calculate exactly what you'll pay based on your team size.</p>
+        </header>
+
+        <section class="controls-section">
+            <div class="billing-toggle-wrapper">
+                <span class="toggle-label" id="monthly-label">Monthly</span>
+                <label class="switch">
+                    <input type="checkbox" id="billing-toggle">
+                    <span class="slider round"></span>
+                </label>
+                <span class="toggle-label active" id="yearly-label">Yearly <span class="discount-badge">Save 20%</span></span>
+            </div>
+
+            <div class="users-slider-wrapper">
+                <label for="users-slider" class="slider-label">Team Size: <span id="users-count">10</span> Users</label>
+                <input type="range" id="users-slider" min="1" max="100" value="10" class="custom-slider">
+            </div>
+        </section>
+
+        <section class="pricing-cards">
+            <!-- Basic Tier -->
+            <div class="card" id="card-basic">
+                <div class="card-header">
+                    <h2>Starter</h2>
+                    <p>Perfect for individuals and small teams.</p>
+                </div>
+                <div class="card-price">
+                    <span class="currency">$</span>
+                    <span class="amount" id="price-basic">19</span>
+                    <span class="period">/mo</span>
+                </div>
+                <ul class="features-list">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Up to 10 projects</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Basic analytics</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> 24-hour support response</li>
+                </ul>
+                <button class="cta-btn secondary">Get Started</button>
+            </div>
+
+            <!-- Pro Tier (Recommended) -->
+            <div class="card popular" id="card-pro">
+                <div class="popular-badge">Most Popular</div>
+                <div class="card-header">
+                    <h2>Professional</h2>
+                    <p>Ideal for growing companies needing power.</p>
+                </div>
+                <div class="card-price">
+                    <span class="currency">$</span>
+                    <span class="amount" id="price-pro">49</span>
+                    <span class="period">/mo</span>
+                </div>
+                <ul class="features-list">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Unlimited projects</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Advanced analytics</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> 1-hour support response</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Custom domain</li>
+                </ul>
+                <button class="cta-btn primary">Start Free Trial</button>
+            </div>
+
+            <!-- Enterprise Tier -->
+            <div class="card" id="card-enterprise">
+                <div class="card-header">
+                    <h2>Enterprise</h2>
+                    <p>For large scale organizations and security.</p>
+                </div>
+                <div class="card-price">
+                    <span class="currency">$</span>
+                    <span class="amount" id="price-enterprise">99</span>
+                    <span class="period">/mo</span>
+                </div>
+                <ul class="features-list">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Everything in Professional</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> Dedicated Account Manager</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> SSO & Advanced Security</li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg> SLA Guarantees</li>
+                </ul>
+                <button class="cta-btn secondary">Contact Sales</button>
+            </div>
+        </section>
+        
+        <section class="total-summary text-center">
+            <h3>Estimated Monthly Total</h3>
+            <div class="grand-total">
+                <span class="currency">$</span><span id="grand-total-amount">0</span>
+            </div>
+            <p class="summary-text" id="summary-text">Based on 10 users billed yearly</p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
